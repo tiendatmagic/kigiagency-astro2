@@ -1,23 +1,59 @@
+---
+import '../styles/global.css';
+---
+
 <!doctype html>
-<html lang="en">
+<html lang="vi">
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Be+Vietnam+Pro:wght@300;400;500;600;700;800;900&display=swap&subset=vietnamese" rel="stylesheet" />
+		<meta name="description" content="KIGI Agency đồng hành cùng doanh nghiệp trong thiết kế Website, sáng tạo nội dung và triển khai quảng cáo đa nền tảng." />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
+		<title>Công Ty TNHH KIGI Agency - Marketing & Website</title>
+		<script is:inline>
+			document.documentElement.classList.add("can-animate");
+			
+			// Kiểm tra theme đã lưu hoặc mặc định là light
+			const theme = (() => {
+				if (typeof localStorage !== 'undefined' && localStorage.getItem('theme')) {
+					return localStorage.getItem('theme');
+				}
+				return 'light';
+			})();
+			
+			if (theme === 'dark') {
+				document.documentElement.classList.add('dark');
+			} else {
+				document.documentElement.classList.remove('dark');
+			}
+		</script>
 	</head>
 	<body>
 		<slot />
+		
+		<div class="noise" aria-hidden="true"></div>
+
+		<script>
+			// Xử lý hoạt ảnh reveal khi cuộn trang
+			const revealElements = document.querySelectorAll(".reveal");
+			const observer = new IntersectionObserver((entries) => {
+				entries.forEach((entry) => {
+					if (entry.isIntersecting) {
+						entry.target.classList.add("is-visible");
+						observer.unobserve(entry.target);
+					}
+				});
+			}, {
+				threshold: 0.14
+			});
+
+			revealElements.forEach((el) => observer.observe(el));
+		</script>
 	</body>
 </html>
 
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>
